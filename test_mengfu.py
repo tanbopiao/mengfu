@@ -24,17 +24,17 @@ class RegistrationDomain(unittest.TestCase):
     def test_m1_incomplete_policy_rejected(self):
         v = VaultPolicy()
         with self.assertRaises(ValueError):
-            v.register("file/.kernel/yuanji.token", {"rotation_days": 90, "scope": "push"})
+            v.register("file/.kernel/deploy.token", {"rotation_days": 90, "scope": "push"})
         with self.assertRaises(ValueError):
-            v.register("file/.kernel/yuanji.token", {})
+            v.register("file/.kernel/deploy.token", {})
 
     def test_m2_key_hidden_in_policy_value_rejected(self):
         """M2 破口修复：钥匙不得藏进政策值。"""
         v = VaultPolicy()
         bad = dict(FULL, storage="a" * 40)
         with self.assertRaises(ValueError):
-            v.register("file/.kernel/yuanji.token", bad)
-        self.assertFalse(v.check("file/.kernel/yuanji.token"))
+            v.register("file/.kernel/deploy.token", bad)
+        self.assertFalse(v.check("file/.kernel/deploy.token"))
 
     def test_m2_empty_or_nonstring_ref_rejected(self):
         v = VaultPolicy()
@@ -202,3 +202,38 @@ def selftest():
 if __name__ == "__main__":
     selftest()
     unittest.main()
+
+
+class StateRoundTripDomain(unittest.TestCase):
+    """政策册快照导出/恢复往返：注销条目重载不断链（M2.1 破口修复）。"""
+
+    def test_round_trip_with_revoked_entry(self):
+        v1 = VaultPolicy()
+        v1.register("env/A", {"rotation_days": 90, "scope": "push", "storage": "file"}, registered_at=100)
+        v1.register("svc/B", {"rotation_days": 30, "scope": "read", "storage": "vault"}, registered_at=200)
+        v1.revoke("svc/B", reason="例行轮换")
+        snap = v1.export_state()
+        v2 = VaultPolicy()
+        v2.restore_state(snap)
+        self.assertTrue(v2.check("env/A"))
+        self.assertEqual(v2.due_for_rotation("env/A", as_of=100 + 89 * 86400)[1], 1.0)
+        self.assertTrue(v2.is_revoked("svc/B"))
+        self.assertEqual(v2.export_state(), snap)
+
+    def test_restore_rejects_key_shaped_ref(self):
+        v = VaultPolicy()
+        with self.assertRaises(ValueError):
+            v.restore_state({"revoked": [{"ref": "a" * 40, "reason": "x"}]})
+
+    def test_restore_rejects_non_dict(self):
+        v = VaultPolicy()
+        with self.assertRaises(ValueError):
+            v.restore_state("not a dict")
+
+    def test_restored_audit_starts_fresh_and_intact(self):
+        v1 = VaultPolicy()
+        v1.register("env/A", {"rotation_days": 90, "scope": "push", "storage": "file"})
+        v2 = VaultPolicy()
+        v2.restore_state(v1.export_state())
+        self.assertTrue(v2.audit_intact())
+        self.assertEqual(v2.audit_trail(), [])

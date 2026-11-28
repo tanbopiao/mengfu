@@ -165,6 +165,27 @@ class VaultPolicy:
             ],
         }
 
+    def restore_state(self, data: dict) -> None:
+        """从政策册快照恢复在册与注销两册（配合 export_state 使用）。
+
+        恢复走与登记同样的钥匙形态校验；审计簿不跨进程续写，恢复后从空簿起算。
+        空洞数据或钥匙形态内容一律拒收，不静默。
+        """
+        if not isinstance(data, dict):
+            raise ValueError("快照必须是字典")
+        for item in data.get("registered", []):
+            ref, policy = item["ref"], item["policy"]
+            self._validate(ref, policy)
+            self._refs[ref] = dict(policy)
+            self._registered_at[ref] = item.get("registered_at", time.time())
+        for item in data.get("revoked", []):
+            ref = item["ref"]
+            if not isinstance(ref, str) or not ref.strip():
+                raise ValueError("ref 必须是非空引用名")
+            if _is_key_shaped(ref):
+                raise ValueError("ref 形似真实密钥，盟府只收引用不收钥匙")
+            self._revoked[ref] = {"reason": item.get("reason", ""), "at": time.time()}
+
     def describe(self) -> dict:
         return {
             "name": "mengfu",

@@ -47,6 +47,36 @@ python tools/mengfu.py scan --file path/to/scan.py
 python tools/mengfu.py audit
 ```
 
+## MCP 门面（mcp-name: io.github.tanbopiao/mengfu）
+
+盟府已拧成可对外服务的 MCP 服务器（stdio），内核保持纯标准库，门面依赖 `mcp>=1.0`：
+
+```json
+{
+  "mcpServers": {
+    "mengfu": {
+      "command": "python3",
+      "args": ["run_mcp_server.py"],
+      "cwd": "<仓库根目录>",
+      "env": { "MENGFU_STATE": "/path/to/mengfu_state.json" }
+    }
+  }
+}
+```
+
+工具面：
+
+| 工具 | 职责 | 契约 |
+|------|------|------|
+| `scan_text` | 泄漏体检 | 只报 line/col/length 坐标，绝不回显命中内容 |
+| `register_credential` | 登记引用与政策 | 钥匙形态内容（长随机串）一律拒收 |
+| `check_rotation` | 轮换体检 | 到期即报，未登记不静默 |
+| `list_credentials` | 在册概览 | 只回引用名，不回显政策值 |
+| `revoke_credential` | 注销留痕 | 理由同样不得是钥匙形态；重发走 reissue 流程 |
+| `audit_intact` | 审计核验 | seq 连续无断链，删改当场现形 |
+
+机器可读元数据见根目录 `server.json`。状态册为 JSON（`MENGFU_STATE`，默认 `./mengfu_state.json`），结构上只含引用名、政策字段与注销理由，放不进钥匙。
+
 ## 设计约定
 
 - 纯标准库，无第三方依赖。

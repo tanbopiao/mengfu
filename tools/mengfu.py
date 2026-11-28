@@ -31,10 +31,7 @@ def load_state(path):
     if os.path.exists(path):
         with open(path, encoding="utf-8") as f:
             data = json.load(f)
-        for item in data.get("registered", []):
-            vault.register(item["ref"], item["policy"], registered_at=item.get("registered_at"))
-        for item in data.get("revoked", []):
-            vault.revoke(item["ref"], reason=item.get("reason", ""))
+        vault.restore_state(data)
     return vault
 
 

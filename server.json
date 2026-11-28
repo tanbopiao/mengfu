@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.tanbopiao/mengfu",
+  "title": "Mengfu Credential Vault",
+  "description": "Credential governance policy layer as an MCP server: register credential references with rotation policies (never the secrets themselves), rotation due checks, revocation with append-only audit ledger, and leak scanning that reports coordinates only, never content.",
+  "repository": {
+    "url": "https://github.com/tanbopiao/mengfu",
+    "source": "github"
+  },
+  "version": "0.2.0",
+  "transport": {
+    "type": "stdio"
+  }
+}

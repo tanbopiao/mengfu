@@ -15,20 +15,20 @@ vault = VaultPolicy()
 # 1) 登记：只收引用名 + 治理政策（示例统一以 epoch 0 为登记时刻，方便推演）
 vault.register("env/ATOMGIT_TOKEN_PATH", {"rotation_days": 90, "scope": "push", "storage": "kernel-file"},
                registered_at=0)
-vault.register("file/.kernel/yuanji.token", {"rotation_days": 30, "scope": "read", "storage": "kernel-file"},
+vault.register("file/.kernel/deploy.token", {"rotation_days": 30, "scope": "read", "storage": "kernel-file"},
                registered_at=0)
 print("在册引用：", vault.list_refs())
 
 # 2) 轮换体检：以第 45 天为观察点，30 天期的已到期
-due, remaining = vault.due_for_rotation("file/.kernel/yuanji.token", as_of=45 * 86400)
+due, remaining = vault.due_for_rotation("file/.kernel/deploy.token", as_of=45 * 86400)
 print(f"30 天期引用第 45 天：到期={due}，剩余 {remaining:.1f} 天")
 
 # 3) 注销 + 重发：轮换落地就是注销旧政策、凭新政策重发
-vault.revoke("file/.kernel/yuanji.token", reason="轮换到期")
-print("注销后 check：", vault.check("file/.kernel/yuanji.token"))
-vault.reissue("file/.kernel/yuanji.token", {"rotation_days": 30, "scope": "read", "storage": "kernel-file"},
+vault.revoke("file/.kernel/deploy.token", reason="轮换到期")
+print("注销后 check：", vault.check("file/.kernel/deploy.token"))
+vault.reissue("file/.kernel/deploy.token", {"rotation_days": 30, "scope": "read", "storage": "kernel-file"},
               registered_at=45 * 86400)
-print("重发后 check：", vault.check("file/.kernel/yuanji.token"))
+print("重发后 check：", vault.check("file/.kernel/deploy.token"))
 
 # 4) 审计回看：每个动作都有 seq，只有元数据没有内容
 for e in vault.audit_trail():
