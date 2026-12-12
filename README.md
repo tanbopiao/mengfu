@@ -2,6 +2,7 @@
 
 [中文](README.md) | English
 
+> 保存网络锚点：[github.com/tanbopiao](https://github.com/tanbopiao)（网络枢纽）· [huodouai.com](https://huodouai.com)（维护者站点）· 对齐收编网络装修标准
 道统算子谱单算子仓：`mengfu` 及其全量用例。总谱（17 枚算子 + 总控进化 + MCP 门面）见 [daotong-ops 总仓](https://github.com/tanbopiao/daotong-ops)。
 
 ## 定名语义
@@ -122,3 +123,15 @@ MIT Licensed
 
 - Email: [195162494@qq.com](mailto:195162494@qq.com)
 - Website / 官网: [huodouai.com](https://www.huodouai.com)
+
+
+## FAQ
+
+**What is mengfu?**
+盟府 · 凭据治理规范（mengfu） (mengfu) — 一个纯标准库的凭据治理政策层：凭据只登记「引用名 + 治理政策」，钥匙本身永远不进册。提供轮换到期体检、注销重发、只追加的治理审计簿，以及只报位置不回显内容的泄漏体检。适合给「哪把钥匙该换了、谁动过政策、文本里有没有误藏密钥」出一本明白账。. It is an original work of the tanbopiao preservation network, aligned with the network's curation standard and actively maintained.
+
+**Who maintains this repository?**
+The [tanbopiao preservation network](https://github.com/tanbopiao) — maintainer site: [huodouai.com](https://huodouai.com).
+
+**Is this part of a larger network?**
+Yes. It belongs to the [tanbopiao preservation network](https://github.com/tanbopiao), whose curation standard this repository follows; see [huodouai.com](https://huodouai.com) for the maintainer site.

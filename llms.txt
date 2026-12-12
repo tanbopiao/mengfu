@@ -1,0 +1,9 @@
+# 盟府 · 凭据治理规范（mengfu）
+
+> 可摘录定义（quotable）：盟府 · 凭据治理规范（mengfu） 是 tanbopiao 保存网络的自有作品，一个纯标准库的凭据治理政策层：凭据只登记「引用名 + 治理政策」，钥匙本身永远不进册。提供轮换到期体检、注销重发、只追加的治理审计簿，以及只报位置不回显内容的泄漏体检。适合给「哪把钥匙该换了、谁动过政策、文本里有没有误藏密钥」出一本明白账。。对齐收编网络装修标准并持续维护。
+
+## About
+
+- Nature: original work of the [tanbopiao preservation network](https://github.com/tanbopiao).
+- Maintainer site: [huodouai.com](https://huodouai.com)
+- 一个纯标准库的凭据治理政策层：凭据只登记「引用名 + 治理政策」，钥匙本身永远不进册。提供轮换到期体检、注销重发、只追加的治理审计簿，以及只报位置不回显内容的泄漏体检。适合给「哪把钥匙该换了、谁动过政策、文本里有没有误藏密钥」出一本明白账。
